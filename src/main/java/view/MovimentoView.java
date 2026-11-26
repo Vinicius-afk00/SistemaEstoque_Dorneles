@@ -4,6 +4,15 @@
  */
 package view;
 
+import dao.FornecedorDao;
+import dao.UsuarioDao;
+import entity.FornecedorEntity;
+import entity.MovimentoEntity;
+import entity.MovimentoItemEntity;
+import entity.UsuarioEntity;
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author u08538003160
@@ -13,10 +22,33 @@ public class MovimentoView extends javax.swing.JFrame {
     /**
      * Creates new form MovimentoView
      */
+    MovimentoItemModel model;
+    MovimentoEntity movimento;
+    List<MovimentoItemEntity> listaItens;
+    
+    List<UsuarioEntity> listaUser;
+    List<FornecedorEntity> listaForn;
+    
     public MovimentoView() {
         initComponents();
-        initComponents();
         setLocationRelativeTo(null);
+        
+        listaUser = new UsuarioDao().listar();
+        listaForn = new FornecedorDao().listar();
+        
+        jCboUsuario.removeAllItems();
+        for(UsuarioEntity user: listaUser)
+            jCboUsuario.addItem(user.getNome());
+        
+        jCboFornecedor.removeAllItems();
+        for(FornecedorEntity forne: listaForn)
+            jCboFornecedor.addItem(forne.getRazao_social());
+        
+        movimento = new MovimentoEntity();
+        listaItens = new ArrayList<>();
+        model = new MovimentoItemModel();
+        model.setLista(listaItens);
+        jTblTabela.setModel(model);
     }
 
     /**
@@ -88,6 +120,11 @@ public class MovimentoView extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jTblTabela);
 
         jBtnAdicionar.setText("+Adicionar");
+        jBtnAdicionar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtnAdicionarActionPerformed(evt);
+            }
+        });
 
         jBtnRemover.setText("-Remover");
 
@@ -169,6 +206,13 @@ public class MovimentoView extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jBtnAdicionarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnAdicionarActionPerformed
+        // TODO add your handling code here:
+        MovimentoItemView tela = new MovimentoItemView(this, false);
+        tela.setTelaAnterior(this);
+        tela.setVisible(true);
+    }//GEN-LAST:event_jBtnAdicionarActionPerformed
 
     /**
      * @param args the command line arguments

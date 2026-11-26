@@ -4,6 +4,12 @@
  */
 package view;
 
+import dao.ProdutoDao;
+import entity.MovimentoEntity;
+import entity.MovimentoItemEntity;
+import entity.ProdutoEntity;
+import java.util.List;
+
 /**
  *
  * @author u08538003160
@@ -13,11 +19,19 @@ public class MovimentoItemView extends javax.swing.JDialog {
     /**
      * Creates new form MovimentoItemView
      */
+    MovimentoView telaAnterior;
+    
+    List<ProdutoEntity> listaProd;
     public MovimentoItemView(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        initComponents();
         setLocationRelativeTo(null);
+        
+        listaProd = new ProdutoDao().listar();
+        
+        jCboProduto.removeAllItems();
+        for(ProdutoEntity prod: listaProd)
+            jCboProduto.addItem(prod.getDescricao());
     }
 
     /**
@@ -54,6 +68,11 @@ public class MovimentoItemView extends javax.swing.JDialog {
         jLabel4.setText("Valor");
 
         jBtnSalvar.setText("Salvar");
+        jBtnSalvar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtnSalvarActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -106,6 +125,18 @@ public class MovimentoItemView extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jBtnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnSalvarActionPerformed
+        // TODO add your handling code here:
+        MovimentoItemEntity item = new MovimentoItemEntity();
+        item.setQtd(Integer.parseInt(jTxtQuantidade.getText()));
+        item.setValor(Double.parseDouble(jTxtValor.getText()));
+        item.setProduto(listaProd.get(jCboProduto.getSelectedIndex()));
+        
+        telaAnterior.listaItens.add(item);
+        telaAnterior.model.setLista(telaAnterior.listaItens);
+        dispose();
+    }//GEN-LAST:event_jBtnSalvarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -160,4 +191,8 @@ public class MovimentoItemView extends javax.swing.JDialog {
     private javax.swing.JTextField jTxtQuantidade;
     private javax.swing.JTextField jTxtValor;
     // End of variables declaration//GEN-END:variables
+
+    void setTelaAnterior(MovimentoView aThis) {
+        telaAnterior = aThis;
+    }
 }

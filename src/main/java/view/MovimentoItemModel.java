@@ -44,22 +44,27 @@ public class MovimentoItemModel extends AbstractTableModel{
     public Object getValueAt(int rowIndex, int columnIndex) {
         MovimentoItemEntity movi = lista.get(rowIndex);
         
-        return switch (columnIndex) {
-            case 0 -> movi.getId();
-            case 1 -> movi.getProduto();
-            case 2 -> movi.getMovimento();
-            case 3 -> movi.getQtd();
-            case 4 -> movi.getValor();
-            default -> "";
-        };
+        if (columnIndex == 0)
+            return movi.getProduto().getDescricao();
+        if (columnIndex == 1)
+            return movi.getProduto().getMarca();
+        if (columnIndex == 2)
+            return movi.getProduto().getCategoria();
+        if (columnIndex == 3)
+            return movi.getQtd();
+        if (columnIndex == 4)
+            return movi.getValor();
+        else
+            return "";
+        
     }
     
     public String getColumnName(int column){
         return switch(column){
-            case 0 -> "Codigo";
-            case 1 -> "produto";
-            case 2 -> "movimento";
-            case 3 -> "quantidade";
+            case 0 -> "produto";
+            case 1 -> "Marca";    
+            case 2 -> "Categoria";
+            case 3 -> "Qtd.";
             case 4 -> "valor";
             default -> "";
         };

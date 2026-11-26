@@ -3,6 +3,7 @@ view\UsuarioView$6.class
 view\FornecedorView$3.class
 view\MovimentoView.class
 view\ProdutoView$5.class
+view\MovimentoItemView$2$1.class
 view\FornecedorView$6$1.class
 view\UsuarioModel.class
 view\MovimentoItemView.class
@@ -16,6 +17,7 @@ entity\MovimentoItemEntity.class
 view\ProdutoForm$1.class
 view\ProdutoView$6.class
 view\UsuarioView$5.class
+view\MovimentoView$2.class
 entity\ProdutoEntity.class
 view\UsuarioView$2.class
 view\FornecedorView$2.class
@@ -32,11 +34,11 @@ entity\FornecedorEntity.class
 view\MovimentoItemView$1.class
 view\ProdutoForm$2.class
 view\ProdutoView.class
+view\MovimentoItemView$2.class
 dao\MovimentoItemDao.class
 dao\MovimentoDao.class
 view\FornecedorView.class
 view\UsuarioView$1.class
-view\MovimentoItemView$1$1.class
 view\FornecedorView$1.class
 view\FornecedorView$4.class
 view\FornecedorForm$2$1.class
