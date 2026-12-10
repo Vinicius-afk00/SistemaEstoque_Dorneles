@@ -132,6 +132,7 @@ public class MovimentoItemView extends javax.swing.JDialog {
         item.setQtd(Integer.parseInt(jTxtQuantidade.getText()));
         item.setValor(Double.parseDouble(jTxtValor.getText()));
         item.setProduto(listaProd.get(jCboProduto.getSelectedIndex()));
+        item.setMovimento(telaAnterior.movimento);
         
         telaAnterior.listaItens.add(item);
         telaAnterior.model.setLista(telaAnterior.listaItens);

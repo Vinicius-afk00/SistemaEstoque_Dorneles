@@ -5,6 +5,7 @@
 package view;
 
 import dao.FornecedorDao;
+import dao.MovimentoDao;
 import dao.UsuarioDao;
 import entity.FornecedorEntity;
 import entity.MovimentoEntity;
@@ -129,6 +130,11 @@ public class MovimentoView extends javax.swing.JFrame {
         jBtnRemover.setText("-Remover");
 
         jBtnSalvar.setText("Salvar");
+        jBtnSalvar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtnSalvarActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -213,6 +219,19 @@ public class MovimentoView extends javax.swing.JFrame {
         tela.setTelaAnterior(this);
         tela.setVisible(true);
     }//GEN-LAST:event_jBtnAdicionarActionPerformed
+
+    private void jBtnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnSalvarActionPerformed
+        // TODO add your handling code here:
+        
+        movimento.setData(jTxtData.getText());
+        movimento.setNf(jTxtNum.getText());
+        movimento.setTipo(jCboTipo.getSelectedItem().toString());
+        movimento.setUsuatio(listaUser.get(jCboUsuario.getSelectedIndex()));
+        movimento.setFornecedor(listaForn.get(jCboFornecedor.getSelectedIndex()));
+        movimento.setItens(listaItens);
+        
+        new MovimentoDao().salvar(movimento);
+    }//GEN-LAST:event_jBtnSalvarActionPerformed
 
     /**
      * @param args the command line arguments
